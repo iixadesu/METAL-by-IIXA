@@ -1,7 +1,8 @@
 # METAL by IIXA
 
-Resonador de modelado físico (VST3, Windows + macOS) para dar textura orgánica,
-metálica e inarmónica a bajos, house, riddim, DnB, etc.
+Resonador de modelado físico (VST3, Windows + macOS universal: Intel y Apple
+Silicon) para dar textura orgánica, metálica e inarmónica a bajos, house, riddim,
+DnB, etc.
 
 ## Controles
 | Control | Función |
@@ -18,7 +19,7 @@ Interacción: arrastra barras y chips; doble clic = valor por defecto.
 ## Compilar en GitHub (automático)
 1. Crea un repo vacío en tu GitHub y sube esta carpeta (ver comandos abajo).
 2. Pestaña **Actions** → "Build METAL by IIXA" → al terminar, descarga los artefactos
-   `METAL-Windows-VST3` y `METAL-macOS-VST3`.
+   `METAL-Windows-VST3` y `METAL-macOS-VST3` (universal para Intel y Apple Silicon).
 3. Para publicar un Release: `git tag v1.0.0 && git push --tags`.
 
 ## Instalar

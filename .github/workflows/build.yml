@@ -18,19 +18,31 @@ jobs:
         include:
           - os: windows-latest
             name: Windows
+            display_name: Windows VST3
           - os: macos-latest
             name: macOS
+            display_name: macOS Universal (Intel + Apple Silicon) VST3
     runs-on: ${{ matrix.os }}
-    name: ${{ matrix.name }} VST3
+    name: ${{ matrix.display_name }}
 
     steps:
       - uses: actions/checkout@v4
 
       - name: Configure
-        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+        run: cmake -S METAL-by-IIXA -B build -DCMAKE_BUILD_TYPE=Release
 
       - name: Build
         run: cmake --build build --config Release --target METAL_VST3 --parallel 4
+
+      - name: Verify universal macOS binary
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          BUNDLE="$(find build -maxdepth 6 -type d -name '*.vst3' | head -n 1)"
+          BINARY="$(find "$BUNDLE/Contents/MacOS" -maxdepth 1 -type f | head -n 1)"
+          ARCHS="$(lipo -archs "$BINARY")"
+          echo "Architectures: $ARCHS"
+          [[ " $ARCHS " == *" arm64 "* && " $ARCHS " == *" x86_64 "* ]]
 
       - name: Package (macOS)
         if: runner.os == 'macOS'
